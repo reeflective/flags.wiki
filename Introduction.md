@@ -44,7 +44,7 @@ between its range of possible validations, its syntax, and the current support d
   a CLI program, while allowing developers to spend as much time as possible focusing on the program itself, 
   not on how to interface it correctly with a shell.
 - **Complete CLI tag specification**: The flags library offers a complete set of tags in order to allow developers
-  to declare _all_ of the components of a CLI command through a struct tree (subcommands,flags,positionals), 
+  to declare _all_ of the components of a CLI command through a struct tree (subcommands, flags, positionals), 
   and while doing so, to offer the most precise and versatile way of doing so (positionals are a good example of 
   where this is achieved).
 - **Leveraging proven libraries**: Parsing structs into `cobra.Commands` enables to have battle-tested CLI programs 
@@ -67,7 +67,7 @@ and its implementation is empty, it does nothing. Better, the `Command`
 could even not have the `Execute` method, and could still be parsed as
 a cobra command.
 
-```
+```go
 type Command struct {}
 
 func (c *Command) Execute(args []string) (err error) {
@@ -79,7 +79,7 @@ func (c *Command) Execute(args []string) (err error) {
 in this library is the following: the command below provides already sufficient
 information for a parser to apply a command line string's contents onto it.
 
-```
+```go
 type Command struct {
     
     Args struct {
