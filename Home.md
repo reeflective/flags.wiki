@@ -1,1 +1,13 @@
-Welcome to the flags wiki!
+
+### Example application 
+You can find the source for the example application [here](https://github.com/reeflective/flags/example). 
+This application will give you a taste of the behavior and supported features.
+
+### Documentation
+* [Introduction and principles](./Introduction.md)
+* [Declaring and using commands](./Commands.md)
+* [Flags](./Flags.md)
+* [Positional arguments](./Positionals.md)
+* [Completions](./Completions.md)
+* [Validations](./Validations.md)
+* [Side features](./Side-Features.md)

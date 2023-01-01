@@ -1,0 +1,7 @@
+* [Introduction and principles](./Introduction.md)
+* [Declaring and using commands](./Commands.md)
+* [Flags](./Flags.md)
+* [Positional arguments](./Positionals.md)
+* [Completions](./Completions.md)
+* [Validations](./Validations.md)
+* [Side features](./Side-Features.md)
