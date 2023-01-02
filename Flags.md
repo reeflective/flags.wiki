@@ -134,5 +134,4 @@ hidden:           If non-empty, the option is not visible in the help or man pag
 `flag:"myName a"`    You can set short name for flags by providing it's value after a space.
 `flag:",hidden"`     This field will be removed from generated help text.
 `flag:",deprecated"` This field will be marked as deprecated in generated help text
-
 ```
