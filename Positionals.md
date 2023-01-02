@@ -34,8 +34,8 @@ The following is an example where all of the positionals are required to be give
 ```go
 type Create struct {
     Args struct {
-		Host   string   `desc:"Host where to create the resource"`
-		Files  []string `desc:"Files to create on the remote host"`
+      Host   string   `desc:"Host where to create the resource"`
+      Files  []string `desc:"Files to create on the remote host"`
     } `positional-args:"yes" required:"true"`
 }
 ```
@@ -64,9 +64,9 @@ Suppose the following command:
 ```go
 type Scan struct {
     Args struct {
-		Host      string   `desc:"A host to scan"`
-		Protocols []string `desc:"Protocols scans to run"`
-        Port      uint16   `desc:"A port to scan on the host`
+      Host      string   `desc:"A host to scan"`
+      Protocols []string `desc:"Protocols scans to run"`
+      Port      uint16   `desc:"A port to scan on the host`
     } `positional-args:"yes" required:"true"`
 }
 ```
@@ -90,8 +90,8 @@ demonstrate the role of the `args` parameter of the `Execute()` command above:
 ```go
 type Unmarshal struct {
 	Args struct {
-		Files      []string `desc:"A list of files " required:"1-2"`
-		JSONConfig string `description:"a config to use for unmarshalling"`
+	  Files      []string `desc:"A list of files " required:"1-2"`
+	  JSONConfig string `description:"a config to use for unmarshalling"`
 	} `positional-args:"yes"`
 }
 
@@ -107,7 +107,7 @@ Consequently, and given the following invocation:
 ./program unmarshal file1.txt file2.txt config.json file3 file4
 ```
 will parse `file1.txt` and `file2.txt` in the `Files` slot, the `config.json` in `JSONConfig`,
-and will pass the `file3` and `file4` words as `args` to the command's Execute method.
+and will pass the `file3` and `file4` words as `args` to the command's `Execute()` method.
 
 
 ### Other examples
