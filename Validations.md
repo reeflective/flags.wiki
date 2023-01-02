@@ -20,8 +20,8 @@ func main() {
         
     rootData := commands.Root{}
         
-    // Generate the command tree with the validator as option. 
-	rootCmd := genflags.Generate(&rootData, flags.Validator(validatorFunc))
+    // Generate the command tree with the validator as option.
+    rootCmd := genflags.Generate(&rootData, flags.Validator(validatorFunc))
         
     rootCmd.Execute()
 }
@@ -84,6 +84,6 @@ func main() {
     flagsValidator := flagsValidate.NewWith(validate) 
         
     // Generate the command tree with the validator as option. 
-	rootCmd := genflags.Generate(&rootData, flags.Validator(validatorFunc))
+    rootCmd := genflags.Generate(&rootData, flags.Validator(validatorFunc))
 }
 ```

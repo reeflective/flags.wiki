@@ -6,7 +6,7 @@ This application will give you a taste of the behavior and supported features.
 ### Documentation
 * [Introduction and principles](./Introduction)
 * [Declaring and using commands](./Commands)
-* [Positional arguments](./Positionals)
+* [Positional Arguments](./Positionals)
 * [Flags](./Flags)
 * [Completions](./Completions)
 * [Validations](./Validations)

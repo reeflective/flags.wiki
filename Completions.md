@@ -36,6 +36,9 @@ func main() {
     // Generate the completions
     // This has added a hidden completion command to our cobra command root.
     comps := completions.Generate(rootCmd, structData, nil)
+        
+    // Call to this method will hide the hidden cobra completion command.
+    comps.Standalone()
                 
     // And run the binary, either for execution or completion.
     rootCmd.Execute()
