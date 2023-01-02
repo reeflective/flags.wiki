@@ -61,7 +61,7 @@ type Comms struct {
 We would then include it in our root parser like this:
 ```go
 type Root struct {
-    Create `command:"create" desc:"a subcommand that creates something"`    
+    Create `command:"create" alias:"make" desc:"a subcommand that creates something"`    
         
     Comms `commands:"comms"` 
 }
@@ -98,7 +98,7 @@ dial, _, _ := rootCmd.Find([]string{"dial"})
 
 // And specify/bind additional behavior.
 dial.Long = `a very long and multiline string...`
-dial.PreRunE = func(cmd *cobra.Command, args []string) error { // code ... here }
+dial.PreRunE = func(cmd *cobra.Command, args []string) error { return nil }
 ```
 
 ### 2) Querying state (when running)
@@ -114,13 +114,13 @@ tree to it:
 ```go
 package common
 
-var Root *cobra.Command
+var CLI *cobra.Command
 
 ...
 package main 
 
 func main() {
-    common.Root = flags.Generate(&Root{})
+    common.CLI = flags.Generate(&Root{}) // Root is the struct of the beginning.
 }
 ```
 
@@ -128,10 +128,16 @@ Then you can freely query your cobra CLI from within the `Dial` execution method
 ```go
 type Dial struct {}
 
-func (c *Create) Execute(args []string) (err error) {
-    cmdOfInterest, _, _ := common.Root.Find([]string{"send"})
+func (c *Dial) Execute(args []string) (err error) {
+    cmdOfInterest, _, _ := common.CLI.Find([]string{"send"})
     // ... do stuff here
         
     return
 }
 ```
+
+You might have understood, at this point, that you don't even have to write such an `Execute` method
+if you dont want to, and you just declare this naked struct, while binding a `Run(cmd *cobra.Command)`
+runner to it via the generated cobra command.
+
+But this would have no interest if your command would declare [positional arguments](./Positionals).

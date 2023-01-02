@@ -90,7 +90,7 @@ type Command struct {
     Options struct {
         TargetURL string                `short:"t" long:"target"`
         Retries int64                   `short:"r" long:"retries" default:"100"`
-        MaxHostErrors map![pic](string)int64  `short:"e" description:"my description"`
+        MaxHostErrors map[string]int64  `short:"e" description:"my description"`
     } `group:"command options"`
     
     Subcommand struct {

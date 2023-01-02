@@ -1,8 +1,8 @@
 ### Documentation
 * [Introduction and principles](./Introduction)
 * [Declaring and using commands](./Commands)
-* [Flags](./Flags)
 * [Positional arguments](./Positionals)
+* [Flags](./Flags)
 * [Completions](./Completions)
 * [Validations](./Validations)
 * [Side features](./Side-Features)
