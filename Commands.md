@@ -40,6 +40,9 @@ type Root struct {
     Create `command:"create" desc:"a subcommand that creates something"`    
 }
 ```
+**Note**: _See the section [Runners Interfaces](./Commands#Runners-Interfaces) for all command 
+interfaces that are automatically searched for and mapped to the generated cobra.Command._
+
 
 ## Grouping subcommands
 
@@ -74,6 +77,26 @@ An invocation of our program would look like:
 ./program create ...
 ./program dial ...
 ```
+
+
+## Runners Interfaces
+The following functions can be implemented by your struct type and will be automatically
+bound to the generated cobra.Command:
+```go
+PreRun(args []string)
+PreRunE(args []string) error
+
+// Runners
+Execute(args []string) (err error) // This has precedence
+RunE(args []string) error          // over this one.
+Run(args []string)                 // Cobra only executes this is both previous are nil
+
+
+// Post runners
+PostRun(args []string)
+PostRunE(args []string) error
+```
+
 
 ## Accessing the cobra API
 
