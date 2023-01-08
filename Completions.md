@@ -10,7 +10,7 @@ completions for all components of a given command/tree (commands/flags/arguments
 
 The package provided to generate completions is `github.com/reeflective/flags/gen/completions`.
 
-Out of the box, generating completions with this package (and given `carapace installed`) 
+Out of the box, generating completions with this package (and given `carapace` is installed) 
 will provide cross-shell completions for:
 - commands
 - flags (interspersed, optional ones, and with much attention for their types/requirements)
@@ -84,7 +84,7 @@ type Completer interface {
 
 This interface might seem deliberately complex, but is so on purpose:
 - If you import the `completions` generation package, you will need `carapace` anyway.
-- It allows to use one common completion for every completer, regarding their level of complexity.
+- It allows to use a single completion signature for all completers, regardless of their complexity.
 - For the most advanced cases (and please be assured that they will be rare), the `carapace.Context`
   object gives full access to the current command line words, split-args, current prefix, etc.
   In 95% of cases, however, you won't need to use it, even when providing completion for slices/maps.
@@ -100,14 +100,15 @@ func (p *Host) Complete(ctx carapace.Context) carapace.Action {
 		"127.0.0.1", "and a third one", style.BrightCyan,
 		"219.293.91.10", "", style.Blue,
 	).Tag("IPv4 addresses").Invoke(ctx).Filter(ctx.Args).ToA()
-
+    
 	return action
 }
 ```
 A few explanations:
 - `Tag("IPv4 addresses")` is used by certain shells with grouping support.
 - `Invoke(ctx).Filter(ctx.Args)` is a safety call to ensure that (as a positional) values cannot be repeated.
-- Both of those calls are not strictly necessary.
+- Both of those calls are not strictly necessary (for instance, the second one is automatic when completing 
+  flags with array/map containers.)
 
 Please see the relevant [carapace documentation](https://rsteube.github.io/carapace/carapace.html) for writing completers. 
 This link is also provided in the [godoc file](https://github.com/reeflective/flags/tree/main/gen/flags/flags.go) for quick access from you editor.

@@ -8,7 +8,8 @@ type used by cobra commands.
 
 ## Basic flags
 
-Taking back our command with positional arguments, we can a basic set of flags to it:
+Taking back our command with positional arguments, we can add a basic set of flags to it, like below
+(note that `NoFail` uses the octago/sflags notation, while `Perms` uses go-flags one: both are valid):
 ```go
 type Create struct {
     Args struct {
@@ -24,14 +25,16 @@ type Create struct {
 ```
 As for the positional arguments, we can directly use those fields within the command `Execute()` if declared.
 
-## Default values, NoOptDefVal, etc
+## Default values, NoOptDefVal, valid choices 
 
-Struct tags also allow to specify default values for the tags, or no-opt-def-values 
-(values that are used when the flag is invoked, but without an argument):
+Struct tags also allow to specify default values, no-opt-def-values (values that are used when the flag 
+is invoked, but without an argument) or valid choices. The three of these can be specified multiple times,
+or within the same tag if the values are space-separated, like below:
 ```go
 type Create struct {
     NoFail bool       `flag:"n no-fail"`
-    Perms  []string   `short:"p" long:"perms" optional-value:"create,append" default:"readonly"`
+    Perms  []string   `short:"p" long:"perms" optional-value:"create append" default:"readonly"`
+    Choices []string  `flag:"c choices" choice:"value1 value2" choice:"value3"`
 }
 ```
 The following invocation would then be valid, with their results:
@@ -39,6 +42,7 @@ The following invocation would then be valid, with their results:
 ./program create -np                   # Perms = [create append]
 ./program create -p=readonly,append    # Perms = [readonly append]
 ./program create -n                    # Perms = [readonly]
+./program create -nc value5            # Will fail: value5 is not a valid choice.
 ```
 
 ## Grouping flags

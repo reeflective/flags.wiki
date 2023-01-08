@@ -12,7 +12,7 @@ that same struct tree, and to have next to each field of interest, its various C
 
 But there are some caveats to this method:
 - Struct tags are not typed, they are pure strings. 
-- The more longer the tag, the more your code flees to the right, which is not great in all occasions.
+- The longer the tag, the more your code flees to the right, which is not great in all occasions.
 - Struct tags are not great as soon as you want to add long strings, a detailed usage for instance.
 - So as soon as you need quite specific features to your CLI, struct tags can't help you, and you need
   another API.

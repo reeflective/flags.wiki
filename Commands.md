@@ -83,18 +83,17 @@ An invocation of our program would look like:
 The following functions can be implemented by your struct type and will be automatically
 bound to the generated cobra.Command:
 ```go
-PreRun(args []string)
-PreRunE(args []string) error
+func PreRun(args []string)
+func PreRunE(args []string) error
 
 // Runners
-Execute(args []string) (err error) // This has precedence
-RunE(args []string) error          // over this one.
-Run(args []string)                 // Cobra only executes this is both previous are nil
-
+func Execute(args []string) (err error) // This has precedence
+func RunE(args []string) error          // over this one.
+func Run(args []string)                 // Cobra only executes this is both previous are nil
 
 // Post runners
-PostRun(args []string)
-PostRunE(args []string) error
+func PostRun(args []string)
+func PostRunE(args []string) error
 ```
 
 
